@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Arshit 💫</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(-45deg, #ff9a9e, #a18cd1, #fbc2eb, #fad0c4);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+  }
+
+  @keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .container {
+    text-align: center;
+    color: white;
+  }
+
+  h1 {
+    font-size: 20px;
+    margin-bottom: 15px;
+  }
+
+  .wheel {
+    width: 270px;
+    height: 270px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+    border: 4px solid white;
+    box-shadow: 0 0 25px rgba(255,255,255,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.6;
+    transition: transform 2s ease-out, box-shadow 0.5s ease;
+  }
+
+  .glow {
+    animation: pulse 1.2s ease;
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 15px white; }
+    50% { box-shadow: 0 0 40px #fff176; }
+    100% { box-shadow: 0 0 25px white; }
+  }
+
+  button {
+    margin-top: 25px;
+    padding: 12px 28px;
+    font-size: 15px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #444;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+
+  button:hover {
+    transform: scale(1.08);
+  }
+
+  .footer {
+    margin-top: 15px;
+    font-size: 12px;
+    color: white;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Spin whenever you need it, Arshit 💖</h1>
+
+  <div id="wheel" class="wheel">
+    Press SPIN ✨
+  </div>
+
+  <button onclick="spin()">SPIN</button>
+
+  <div class="footer">
+    Unlimited belief. No repeats.
+  </div>
+</div>
+
+<script>
+  const affirmationsOriginal = [
+    "Arshit, I truly believe in you.",
+    "Even if you doubt yourself, I don’t.",
+    "Your effort matters more than one result.",
+    "You are stronger than this moment.",
+    "It’s okay to feel nervous — you’re still capable.",
+    "You didn’t try this hard for nothing.",
+    "You deserve to trust yourself.",
+    "No paper can measure your sincerity.",
+    "You are more prepared than you feel.",
+    "Even on tough days, you’re enough.",
+    "I have quiet faith in you.",
+    "You’re allowed to take this one step at a time.",
+    "You don’t need to be perfect to be proud.",
+    "Your worth isn’t decided in an exam hall.",
+    "You’ve survived harder days than this.",
+    "You’re doing better than you think.",
+    "It’s okay if today feels heavy.",
+    "Trying sincerely is already brave.",
+    "You don’t need to prove anything right now.",
+    "Your consistency matters.",
+    "You’re allowed to breathe and reset.",
+    "This moment doesn’t define your future.",
+    "You belong wherever you show up prepared.",
+    "Even self-doubt can’t erase your effort.",
+    "You are learning, growing, becoming.",
+    "You’re enough — even without results.",
+    "You carry more strength than you realise.",
+    "You don’t walk this path empty-handed.",
+    "Your intention counts.",
+    "You are quietly resilient."
+  ];
+
+  let affirmations = [...affirmationsOriginal];
+  let rotation = 0;
+
+  function spin() {
+    if (affirmations.length === 0) {
+      affirmations = [...affirmationsOriginal]; // reset after all used
+    }
+
+    const wheel = document.getElementById("wheel");
+    const index = Math.floor(Math.random() * affirmations.length);
+    const message = affirmations.splice(index, 1)[0];
+
+    rotation += 720 + Math.floor(Math.random() * 360);
+    wheel.style.transform = `rotate(${rotation}deg)`;
+
+    setTimeout(() => {
+      wheel.innerHTML = message;
+      wheel.classList.add("glow");
+      setTimeout(() => wheel.classList.remove("glow"), 1200);
+    }, 1900);
+  }
+</script>
+
+</body>
+</html>
